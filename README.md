@@ -10,6 +10,8 @@ de CDN. De Tailwind-kleuren staan in `templates/base.html`.
 - Een bereikbare BroadSoft/XSI-provider voor het ophalen en wijzigen van de
   doorschakelstatus
 - Een verbinding met internet voor Tailwind CSS via de CDN
+- Een Resend-account, een geverifieerd afzenderdomein en een API-key voor de
+  tweefactorauthenticatie per e-mail
 
 ## Lokaal starten
 
@@ -28,6 +30,16 @@ Vul in `.env` een willekeurige `SECRET_KEY`, een nieuw sterk
 - `XSI_USER` en `XSI_PASSWORD`: BroadSoft-beheerdersaccount
 - `XSI_USER_ID`: BroadSoft-gebruiker of callcenter-ID voor de doorschakeling
 - `XSI_BASE_URL`: XSI user API-basis-URL (standaard naar de bestaande provider)
+- `RESEND_API_KEY`: API-key uit Resend
+- `RESEND_FROM_EMAIL`: geverifieerde afzender, bijvoorbeeld
+  `Auxzenze <security@voorbeeld.nl>`
+- `TWO_FACTOR_EMAIL`: e-mailadres dat de inlogcodes ontvangt
+
+De tweefactorauthenticatie staat standaard aan. Een geldig wachtwoord geeft
+geen directe toegang meer: eerst moet een zescijferige code worden ingevoerd.
+De code verloopt standaard na 10 minuten. Na vijf pogingen moet opnieuw worden
+ingelogd en een nieuwe code kan standaard maximaal eenmaal per minuut worden
+aangevraagd.
 
 Gebruik niet de oude hardcoded PHP-inloggegevens. Deel geheimen niet in chat of
 in versiebeheer. `.env` en de lokale SQLite-database worden genegeerd door Git.
@@ -192,6 +204,10 @@ Gebruik de uitvoer voor `SECRET_KEY`. Stel daarnaast in:
   maken; bewaar ze niet in versiebeheer.
 - De echte `XSI_USER`, `XSI_PASSWORD` en `XSI_USER_ID` voor de provider.
 - Eventueel `XSI_BASE_URL` en `XSI_TIMEOUT_SECONDS`.
+- `RESEND_API_KEY`, `RESEND_FROM_EMAIL` en `TWO_FACTOR_EMAIL` voor de
+  tweefactorauthenticatie. Gebruik een afzender uit een door Resend
+  geverifieerd domein; `onboarding@resend.dev` is alleen geschikt om de
+  koppeling te testen.
 
 Beperk leesrechten op `.env` tot het account waarmee de app draait. De
 standaard `DATABASE_URL=sqlite:///auxzenze.sqlite` bewaart de database in
@@ -232,9 +248,10 @@ op loopback luistert, is de app niet rechtstreeks vanaf het netwerk bereikbaar;
 publiceer poort 8000 niet in de firewall. Stel `SESSION_COOKIE_SECURE=true`
 in en herstart de service nadat `.env` is aangepast.
 
-Sta uitgaand HTTPS-verkeer toe naar de geconfigureerde XSI-provider. De pagina
-laadt Tailwind CSS vanaf een CDN, dus browsers moeten ook die CDN kunnen
-bereiken. Controleer na deployment dat je kunt inloggen en dat zowel de huidige
+Sta uitgaand HTTPS-verkeer toe naar de geconfigureerde XSI-provider en naar
+`api.resend.com`. De pagina laadt Tailwind CSS vanaf een CDN, dus browsers
+moeten ook die CDN kunnen bereiken. Controleer na deployment dat je kunt
+inloggen met de via Resend ontvangen code en dat zowel de huidige
 doorschakelstatus als een wijziging daarvan met de provider werken.
 
 ### 6. Updates en backups
@@ -250,3 +267,10 @@ locatie en controleer periodiek of herstel mogelijk is.
 ```powershell
 pytest
 ```
+
+## Azure DevOps CI-pipeline
+
+Bij iedere push naar een branch voert [azure-pipelines.yml](azure-pipelines.yml)
+de tests uit en bouwt vervolgens de Docker-image. Selecteer in Azure DevOps
+onder **Pipelines** de optie voor een bestaande YAML-pipeline en kies daarna
+`azure-pipelines.yml` uit de repository.

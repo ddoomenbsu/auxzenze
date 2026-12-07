@@ -18,6 +18,15 @@ def app(tmp_path):
             "XSI_PASSWORD": "test-password",
             "XSI_USER_ID": "test-id",
             "XSI_TIMEOUT_SECONDS": 2,
+            "TWO_FACTOR_ENABLED": False,
+            "TWO_FACTOR_EMAIL": "admin@example.com",
+            "TWO_FACTOR_CODE_TTL_SECONDS": 600,
+            "TWO_FACTOR_RESEND_COOLDOWN_SECONDS": 60,
+            "TWO_FACTOR_MAX_ATTEMPTS": 5,
+            "RESEND_API_KEY": "test-resend-key",
+            "RESEND_FROM_EMAIL": "Auxzenze <security@example.com>",
+            "RESEND_BASE_URL": "https://resend.test",
+            "RESEND_TIMEOUT_SECONDS": 2,
         }
     )
 

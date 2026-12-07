@@ -30,3 +30,22 @@ class Config:
     XSI_PASSWORD = os.getenv("XSI_PASSWORD")
     XSI_USER_ID = os.getenv("XSI_USER_ID")
     XSI_TIMEOUT_SECONDS = float(os.getenv("XSI_TIMEOUT_SECONDS", "10"))
+
+    TWO_FACTOR_ENABLED = _env_bool("TWO_FACTOR_ENABLED", True)
+    TWO_FACTOR_EMAIL = os.getenv("TWO_FACTOR_EMAIL", "").strip()
+    TWO_FACTOR_CODE_TTL_SECONDS = int(
+        os.getenv("TWO_FACTOR_CODE_TTL_SECONDS", "600")
+    )
+    TWO_FACTOR_RESEND_COOLDOWN_SECONDS = int(
+        os.getenv("TWO_FACTOR_RESEND_COOLDOWN_SECONDS", "60")
+    )
+    TWO_FACTOR_MAX_ATTEMPTS = int(os.getenv("TWO_FACTOR_MAX_ATTEMPTS", "5"))
+
+    RESEND_API_KEY = os.getenv("RESEND_API_KEY", "").strip()
+    RESEND_FROM_EMAIL = os.getenv(
+        "RESEND_FROM_EMAIL", "Auxzenze <onboarding@resend.dev>"
+    ).strip()
+    RESEND_BASE_URL = os.getenv(
+        "RESEND_BASE_URL", "https://api.resend.com"
+    ).rstrip("/")
+    RESEND_TIMEOUT_SECONDS = float(os.getenv("RESEND_TIMEOUT_SECONDS", "10"))

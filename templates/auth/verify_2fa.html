@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Verifiëren | Auxzenze{% endblock %}
+
+{% block content %}
+  <section class="mx-auto w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
+    <h1 class="text-2xl font-bold text-auxzenze-900">Verificatiecode</h1>
+    <p class="mt-2 text-sm text-slate-600">
+      Vul de zescijferige code in die per e-mail is verstuurd.
+    </p>
+    <form method="post" class="mt-6 space-y-5">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div>
+        <label for="code" class="mb-1 block text-sm font-medium">Code</label>
+        <input id="code" name="code" type="text" inputmode="numeric"
+               pattern="[0-9]{6}" minlength="6" maxlength="6" required autofocus
+               autocomplete="one-time-code"
+               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-center text-xl tracking-[0.35em] outline-none focus:border-auxzenze-600 focus:ring-2 focus:ring-auxzenze-600">
+      </div>
+      <button type="submit"
+              class="w-full rounded-lg bg-auxzenze-600 px-4 py-2 font-semibold text-white hover:bg-auxzenze-700 focus:outline-none focus:ring-2 focus:ring-auxzenze-600 focus:ring-offset-2">
+        Verifiëren
+      </button>
+    </form>
+    <form method="post" action="{{ url_for('auth.resend_two_factor') }}" class="mt-4 text-center">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit"
+              class="text-sm font-medium text-auxzenze-700 hover:underline disabled:cursor-not-allowed disabled:text-slate-400"
+              {% if resend_seconds %}disabled{% endif %}>
+        Nieuwe code versturen{% if resend_seconds %} (over {{ resend_seconds }} seconden){% endif %}
+      </button>
+    </form>
+    <p class="mt-6 text-center text-sm">
+      <a href="{{ url_for('auth.login') }}" class="text-auxzenze-700 hover:underline">
+        Opnieuw inloggen
+      </a>
+    </p>
+  </section>
+{% endblock %}

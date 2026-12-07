@@ -1,0 +1,12 @@
+SECRET_KEY=J+eOBLQ8ypSzdax17TOv7qH6Zckc994QfU0xynuATuI=
+DATABASE_URL=sqlite:///auxzenze.sqlite
+SESSION_COOKIE_SECURE=false
+
+INITIAL_ADMIN_USERNAME='Auxzenze'
+INITIAL_ADMIN_PASSWORD='$d%aVEe262fw'
+
+XSI_BASE_URL=https://cai.voipit.nl/nl.cai.xsi-actions/v2.0/user/
+XSI_USER=voicemail1@auxzenze.nl
+XSI_PASSWORD='$d%aVEe262fw'
+XSI_USER_ID=voicemail1@auxzenze.nl
+XSI_TIMEOUT_SECONDS=10
