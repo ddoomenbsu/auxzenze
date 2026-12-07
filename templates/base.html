@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Doorschakeling | Auxzenze{% endblock %}</title>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              auxzenze: {
+                50: "#eff6ff",
+                600: "#2563eb",
+                700: "#1d4ed8",
+                900: "#1e3a8a"
+              }
+            }
+          }
+        }
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    {% block head %}{% endblock %}
+  </head>
+  <body class="min-h-screen bg-slate-100 text-slate-900">
+    <main class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-4 py-10">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="mb-4 space-y-2" role="status" aria-live="polite">
+            {% for category, message in messages %}
+              <p class="rounded-lg border px-4 py-3 text-sm
+                {% if category == 'error' %}border-red-200 bg-red-50 text-red-800
+                {% else %}border-green-200 bg-green-50 text-green-800{% endif %}">
+                {{ message }}
+              </p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+      <footer class="mt-8 text-center text-sm text-slate-500">
+        Copyright 2020 - {{ current_year }}, BSU
+      </footer>
+    </main>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>
